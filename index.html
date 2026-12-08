@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saffron &amp; Ember | Delicious Food, Delivered Fresh to Your Door</title>
+  <meta
+    name="description"
+    content="Saffron & Ember — Premium Himalayan & modern fusion restaurant in Kathmandu. Order artisan pizzas, juicy burgers, steamed momos, chowmein, biryani, and desserts online."
+  />
+
+  <!-- Google Fonts: Playfair Display + Plus Jakarta Sans + JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ======================================================================
+       PRELOADER OVERLAY (Fades out smoothly on page load)
+  ======================================================================= -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-flame">
+        <svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true">
+          <circle cx="24" cy="24" r="22" stroke="#F4B43A" stroke-width="2.5" stroke-dasharray="10 6" />
+          <path d="M24 11C24 11 32 18.5 32 25.5C32 30.2 28.4 34 24 34C19.6 34 16 30.2 16 25.5C16 21.8 18.5 18.4 20.4 16.4C20.4 16.4 20.6 20 22.8 20.8C21.8 17.2 24 11 24 11Z" fill="#E85D2A" />
+        </svg>
+      </div>
+      <p class="preloader-brand">Saffron &amp; Ember</p>
+      <span class="preloader-sub">Firing up the kitchen...</span>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       STICKY NAVIGATION BAR
+  ======================================================================= -->
+  <header id="navbar" class="navbar">
+    <div class="container nav-container">
+      <!-- Brand Logo & Name -->
+      <a href="#home" class="brand" aria-label="Saffron and Ember Home">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="36" height="36" fill="none">
+            <rect width="40" height="40" rx="12" fill="#E85D2A" />
+            <path
+              d="M20 9C20 9 27.5 15.8 27.5 22C27.5 26.4 24.1 30 20 30C15.9 30 12.5 26.4 12.5 22C12.5 18.8 14.6 15.8 16.4 14C16.4 14 16.8 17.1 18.7 17.9C17.9 14.5 20 9 20 9Z"
+              fill="#FBF7F0"
+            />
+            <circle cx="20" cy="23.5" r="2.6" fill="#F4B43A" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Saffron &amp; Ember</span>
+          <span class="brand-tagline">Kitchen &amp; Delivery</span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#offers" class="nav-link">Offers</a>
+        <a href="#tracking" class="nav-link">Track Order</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <!-- Header Utility Actions -->
+      <div class="nav-actions">
+        <button
+          id="adminToggleBtn"
+          class="icon-pill-btn"
+          type="button"
+          title="Open Owner Admin Dashboard Demo"
+          aria-label="Open Owner Admin Dashboard Demo"
+        >
+          <span aria-hidden="true">📊</span>
+          <span class="btn-label-sm">Admin</span>
+        </button>
+
+        <button
+          id="themeToggleBtn"
+          class="icon-btn"
+          type="button"
+          title="Toggle Dark / Light Mode"
+          aria-label="Toggle Dark or Light Mode"
+        >
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+
+        <button
+          id="wishlistQuickBtn"
+          class="icon-btn"
+          type="button"
+          title="View Favorite Dishes"
+          aria-label="View Favorite Dishes"
+        >
+          <span aria-hidden="true">❤️</span>
+          <span id="wishlistCount" class="badge-count">0</span>
+        </button>
+
+        <button
+          id="cartToggleBtn"
+          class="cart-btn"
+          type="button"
+          aria-label="Open Shopping Cart"
+        >
+          <span aria-hidden="true">🛒</span>
+          <span class="cart-btn-text">Cart</span>
+          <span id="cartCount" class="cart-badge">0</span>
+        </button>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobileMenuBtn"
+          class="hamburger-btn"
+          type="button"
+          aria-label="Open Mobile Menu"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+      <nav class="mobile-nav-links" aria-label="Mobile Navigation">
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#menu" class="mobile-link">Menu</a>
+        <a href="#about" class="mobile-link">About</a>
+        <a href="#offers" class="mobile-link">Offers</a>
+        <a href="#tracking" class="mobile-link">Track Order</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+        <button id="mobileAdminBtn" class="mobile-link mobile-action-link" type="button">
+          📊 Owner Admin Demo
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================================================================
+         HERO SECTION
+    ======================================================================= -->
+    <section id="home" class="hero">
+      <div class="hero-bg" aria-hidden="true">
+        <img
+          src="https://images.unsplash.com/photo-1604382355076-af4b0eb60143?auto=format&fit=crop&w=1600&q=80"
+          alt="Wood-fired gourmet feast at Saffron and Ember"
+          class="hero-bg-img"
+        />
+        <div class="hero-overlay"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-badge reveal">
+          <span class="pulse-dot"></span>
+          Freshly Prepared in Kathmandu • Open Until 11:00 PM
+        </div>
+
+        <h1 class="hero-title reveal">
+          Delicious Food, Delivered Fresh to Your Door.
+        </h1>
+
+        <p class="hero-subtitle reveal">
+          From smoky wood-fired pizzas and hand-pleated Himalayan momos to saffron-kissed
+          dum biryani and gourmet burgers — crafted fresh to order and delivered steaming hot.
+        </p>
+
+        <div class="hero-cta-group reveal">
+          <a href="#menu" id="heroOrderNowBtn" class="btn btn-primary btn-lg">
+            Order Now <span aria-hidden="true">→</span>
+          </a>
+          <a href="#featured" class="btn btn-outline-light btn-lg">
+            Explore Menu
+          </a>
+        </div>
+
+        <!-- Customer Ratings & Restaurant Statistics -->
+        <div class="hero-stats reveal">
+          <div class="stat-card">
+            <div class="stat-value">4.9 <span class="star-gold">★</span></div>
+            <div class="stat-label">2,400+ Verified Reviews</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">25 min</div>
+            <div class="stat-label">Avg. Hot Delivery</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">18,500+</div>
+            <div class="stat-label">Orders Delivered</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">100%</div>
+            <div class="stat-label">Fresh Local Spices</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DAILY SPECIAL & FEATURED DISHES
+    ======================================================================= -->
+    <section id="featured" class="section featured-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Chef's Spotlight</span>
+            <h2 class="section-title">Daily Specials &amp; Featured Dishes</h2>
+          </div>
+          <a href="#menu" class="btn btn-soft">View Full Menu →</a>
+        </div>
+
+        <!-- Daily Special Banner Card -->
+        <div class="daily-special-banner reveal">
+          <div class="daily-special-media">
+            <img
+              src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?auto=format&fit=crop&w=1000&q=80"
+              alt="Royal Kathmandu Dum Biryani Special"
+              loading="lazy"
+            />
+            <span class="special-ribbon">Today's Chef Special • Save 15%</span>
+          </div>
+          <div class="daily-special-info">
+            <div class="special-meta-row">
+              <span class="pill-gold">🔥 Limited Daily Batch</span>
+              <span class="rating-chip">★ 4.9 (410)</span>
+            </div>
+            <h3>Royal Saffron Chicken Dum Biryani</h3>
+            <p>
+              Aged basmati rice slow-steamed in a sealed clay handi with saffron milk,
+              caramelized shallots, roasted cashews, and house-ground garam masala. Served with
+              chilled mint raita.
+            </p>
+            <div class="special-footer">
+              <div class="price-stack">
+                <span class="price-old">Rs. 690</span>
+                <span class="price-now">Rs. 585</span>
+              </div>
+              <button
+                type="button"
+                class="btn btn-primary add-special-btn"
+                data-dish-id="biryani-1"
+              >
+                + Add Daily Special to Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Dishes Grid (Populated via JS) -->
+        <div id="featuredGrid" class="featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SPECIAL OFFERS & COUPON BANNERS
+    ======================================================================= -->
+    <section id="offers" class="section offers-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">Exclusive Deals</span>
+          <h2 class="section-title">Today's Offers &amp; Discount Coupons</h2>
+          <p class="section-desc">
+            Click any coupon below to automatically copy and apply it straight to your cart.
+          </p>
+        </div>
+
+        <div class="offers-grid">
+          <article class="offer-card offer-orange reveal">
+            <div class="offer-top">
+              <span class="offer-tag">15% OFF</span>
+              <span class="offer-validity">Valid Today</span>
+            </div>
+            <h3>First Feast Discount</h3>
+            <p>Enjoy 15% off your entire order of Rs. 800 or more across all menu categories.</p>
+            <div class="offer-actions">
+              <code class="coupon-code">SAFFRON15</code>
+              <button
+                type="button"
+                class="btn btn-light-sm apply-coupon-btn"
+                data-coupon="SAFFRON15"
+              >
+                Apply Coupon
+              </button>
+            </div>
+          </article>
+
+          <article class="offer-card offer-charcoal reveal">
+            <div class="offer-top">
+              <span class="offer-tag tag-gold">Rs. 100 OFF</span>
+              <span class="offer-validity">Momo Lovers</span>
+            </div>
+            <h3>Himalayan Momo Hour</h3>
+            <p>Instant Rs. 100 discount on any order above Rs. 600. Pair with chilled peach tea!</p>
+            <div class="offer-actions">
+              <code class="coupon-code">MOMO100</code>
+              <button
+                type="button"
+                class="btn btn-gold-sm apply-coupon-btn"
+                data-coupon="MOMO100"
+              >
+                Apply Coupon
+              </button>
+            </div>
+          </article>
+
+          <article class="offer-card offer-gold reveal">
+            <div class="offer-top">
+              <span class="offer-tag tag-dark">FREE DELIVERY</span>
+              <span class="offer-validity">All Areas</span>
+            </div>
+            <h3>Zero Delivery Fee</h3>
+            <p>Waive the Rs. 120 delivery fee on any order — or get it automatically above Rs. 1,500.</p>
+            <div class="offer-actions">
+              <code class="coupon-code">FREEDEL</code>
+              <button
+                type="button"
+                class="btn btn-dark-sm apply-coupon-btn"
+                data-coupon="FREEDEL"
+              >
+                Apply Coupon
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         INTERACTIVE FOOD MENU
+    ======================================================================= -->
+    <section id="menu" class="section menu-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Fresh From Our Kitchen</span>
+            <h2 class="section-title">Explore Our Signature Menu</h2>
+          </div>
+
+          <!-- Search & Sort Controls -->
+          <div class="menu-controls">
+            <div class="search-box">
+              <span class="search-icon" aria-hidden="true">🔍</span>
+              <input
+                id="menuSearchInput"
+                type="search"
+                placeholder="Search pizza, momo, biryani..."
+                aria-label="Search menu items"
+              />
+              <button
+                id="clearSearchBtn"
+                type="button"
+                class="clear-search-btn hidden"
+                aria-label="Clear search"
+              >
+                ✕
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="categoryFilters" class="category-filters" role="tablist" aria-label="Menu Categories">
+          <button type="button" class="filter-pill active" data-category="All">All Dishes</button>
+          <button type="button" class="filter-pill" data-category="Pizza">🍕 Pizza</button>
+          <button type="button" class="filter-pill" data-category="Burgers">🍔 Burgers</button>
+          <button type="button" class="filter-pill" data-category="Momo">🥟 Momo</button>
+          <button type="button" class="filter-pill" data-category="Chowmein">🍜 Chowmein</button>
+          <button type="button" class="filter-pill" data-category="Biryani">🍛 Biryani</button>
+          <button type="button" class="filter-pill" data-category="Snacks">🍟 Snacks</button>
+          <button type="button" class="filter-pill" data-category="Drinks">🥤 Drinks</button>
+          <button type="button" class="filter-pill" data-category="Desserts">🍰 Desserts</button>
+          <button type="button" class="filter-pill filter-fav" data-category="Favorites">❤️ Favorites</button>
+        </div>
+
+        <!-- Results Status Bar -->
+        <div class="menu-status-bar">
+          <p id="menuResultCount">Showing all dishes</p>
+        </div>
+
+        <!-- Menu Cards Grid (Rendered by script.js) -->
+        <div id="menuGrid" class="menu-grid"></div>
+
+        <!-- Empty Search State -->
+        <div id="menuEmptyState" class="empty-state hidden">
+          <div class="empty-emoji">🍽️</div>
+          <h3>No matching dishes found</h3>
+          <p>Try another keyword or switch back to all categories.</p>
+          <button id="resetFiltersBtn" type="button" class="btn btn-primary">
+            Show All Dishes
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         DELIVERY TRACKING SECTION
+    ======================================================================= -->
+    <section id="tracking" class="section tracking-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">Live Order Status</span>
+          <h2 class="section-title">Track Your Delivery</h2>
+          <p class="section-desc">
+            Enter your Order ID below or select a recent order to watch your meal journey in real time.
+          </p>
+        </div>
+
+        <div class="tracking-card">
+          <!-- Demo Notice Banner -->
+          <div class="demo-notice">
+            <span aria-hidden="true">ℹ️</span>
+            <span>
+              <strong>Interactive Demo Mode:</strong> Delivery tracking simulates live stages using
+              your browser's localStorage unless connected to a real dispatch API.
+            </span>
+          </div>
+
+          <!-- Tracking Lookup Form -->
+          <form id="trackingForm" class="tracking-lookup-form" novalidate>
+            <input
+              id="trackingOrderInput"
+              type="text"
+              placeholder="Enter Order Number (e.g., SE-2026-1042)"
+              aria-label="Order Number"
+            />
+            <button type="submit" class="btn btn-primary">Track Order</button>
+          </form>
+
+          <!-- Recent Orders Quick Pills -->
+          <div id="recentOrderChips" class="recent-order-chips"></div>
+
+          <!-- Active Tracking Display -->
+          <div id="trackingDisplay" class="tracking-display">
+            <div class="tracking-meta">
+              <div>
+                <span class="tracking-label">Order ID</span>
+                <strong id="trackOrderId" class="mono-id">—</strong>
+              </div>
+              <div>
+                <span class="tracking-label">Customer</span>
+                <strong id="trackCustomer">—</strong>
+              </div>
+              <div>
+                <span class="tracking-label">Estimated Delivery</span>
+                <strong id="trackEta" class="eta-highlight">—</strong>
+              </div>
+              <div>
+                <span class="tracking-label">Order Total</span>
+                <strong id="trackTotal">—</strong>
+              </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="track-progress-wrap" aria-label="Order Progress">
+              <div class="track-progress-bg">
+                <div id="trackProgressFill" class="track-progress-fill" style="width: 25%"></div>
+              </div>
+            </div>
+
+            <!-- 4 Delivery Stages -->
+            <div id="trackStages" class="track-stages">
+              <div class="track-step" data-stage="0">
+                <div class="step-dot">1</div>
+                <div class="step-title">Order Placed</div>
+                <div class="step-sub">Received by kitchen</div>
+              </div>
+              <div class="track-step" data-stage="1">
+                <div class="step-dot">2</div>
+                <div class="step-title">Preparing Food</div>
+                <div class="step-sub">Cooking fresh to order</div>
+              </div>
+              <div class="track-step" data-stage="2">
+                <div class="step-dot">3</div>
+                <div class="step-title">Out for Delivery</div>
+                <div class="step-sub">Rider is on the way</div>
+              </div>
+              <div class="track-step" data-stage="3">
+                <div class="step-dot">4</div>
+                <div class="step-title">Delivered</div>
+                <div class="step-sub">Enjoy your meal!</div>
+              </div>
+            </div>
+
+            <!-- Demo Simulation Control -->
+            <div class="tracking-demo-controls">
+              <button id="advanceStageBtn" type="button" class="btn btn-soft">
+                ▶ Simulate Next Delivery Stage
+              </button>
+              <span id="trackItemsSummary" class="track-items-summary"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         ABOUT US SECTION
+    ======================================================================= -->
+    <section id="about" class="section about-section">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-img-main">
+            <img
+              src="https://images.unsplash.com/photo-1765735049473-7cb6466e5b3f?auto=format&fit=crop&w=1000&q=80"
+              alt="Chef crafting signature dishes in the Saffron and Ember kitchen"
+              loading="lazy"
+            />
+          </div>
+          <div class="about-float-card">
+            <strong>12+ Years</strong>
+            <span>Culinary Craft in Kathmandu</span>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-kicker">Our Story</span>
+          <h2 class="section-title">Where Himalayan Warmth Meets Modern Fire</h2>
+          <p>
+            Founded in the heart of Jhamsikhel, <strong>Saffron &amp; Ember</strong> brings
+            together slow-roasted Nepalese spices, hand-kneaded sourdough crusts, and fresh farm
+            produce sourced daily from local valleys.
+          </p>
+          <p>
+            Every momo is pleated by hand each morning, our biryani simmers over gentle charcoal
+            embers, and our riders deliver in insulated thermal bags so every bite arrives just as
+            our chefs intended.
+          </p>
+
+          <div class="about-pillars">
+            <div class="pillar">
+              <span class="pillar-icon">🌿</span>
+              <div>
+                <h4>Zero Preservatives</h4>
+                <p>House-ground spices &amp; cold-pressed oils.</p>
+              </div>
+            </div>
+            <div class="pillar">
+              <span class="pillar-icon">🔥</span>
+              <div>
+                <h4>Cooked to Order</h4>
+                <p>Never reheated — fired fresh on confirmation.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         RESTAURANT GALLERY
+    ======================================================================= -->
+    <section id="gallery" class="section gallery-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">Inside Saffron &amp; Ember</span>
+          <h2 class="section-title">A Glimpse From Our Kitchen &amp; Table</h2>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item gallery-tall reveal">
+            <img
+              src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80"
+              alt="Artisan wood-fired Margherita pizza"
+              loading="lazy"
+            />
+            <figcaption>Wood-Fired Artisan Crusts</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img
+              src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=900&q=80"
+              alt="Steamed Himalayan momos"
+              loading="lazy"
+            />
+            <figcaption>Hand-Pleated Steamed Momos</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=80"
+              alt="Signature double smash burger"
+              loading="lazy"
+            />
+            <figcaption>Char-Grilled Smash Burgers</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img
+              src="https://images.unsplash.com/photo-1540337706094-da10342c93d8?auto=format&fit=crop&w=900&q=80"
+              alt="Rich Belgian dark chocolate cake"
+              loading="lazy"
+            />
+            <figcaption>Decadent House Desserts</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CUSTOMER TESTIMONIALS
+    ======================================================================= -->
+    <section id="testimonials" class="section testimonials-section">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-kicker">Guest Love</span>
+          <h2 class="section-title">What Our Diners Say</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              “The Chicken Jhol Momo and Saffron Dum Biryani arrived piping hot in 22 minutes!
+              Hands down the best packaging and flavor consistency in Lalitpur.”
+            </p>
+            <div class="author">
+              <div class="author-avatar">AR</div>
+              <div>
+                <strong>Aarav Rajbhandari</strong>
+                <span>Jhamsikhel, Lalitpur</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              “Finally a local restaurant site where ordering is effortless. Their Ember Truffle
+              Smash Burger and Cold Brew Tonic are our weekend ritual.”
+            </p>
+            <div class="author">
+              <div class="author-avatar">SP</div>
+              <div>
+                <strong>Srijana Poudel</strong>
+                <span>Lazimpat, Kathmandu</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card reveal">
+            <div class="stars">★★★★★</div>
+            <p>
+              “Ordered for an office lunch of 8 people — pizza crust stayed crisp, chowmein had real
+              wok-hei aroma, and the SAFFRON15 coupon worked instantly.”
+            </p>
+            <div class="author">
+              <div class="author-avatar">BK</div>
+              <div>
+                <strong>Bibek Karki</strong>
+                <span>Sanepa, Lalitpur</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CONTACT, OPENING HOURS, MAP & NEWSLETTER
+    ======================================================================= -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-grid">
+          <!-- Contact Info & Opening Hours -->
+          <div class="contact-card reveal">
+            <span class="section-kicker">Visit or Reach Us</span>
+            <h2 class="section-title">Location &amp; Hours</h2>
+            <p class="contact-lead">
+              Dine inside our warm lantern-lit courtyard or order straight to your doorstep across
+              Kathmandu &amp; Lalitpur.
+            </p>
+
+            <ul class="contact-list">
+              <li>
+                <span class="c-icon" aria-hidden="true">📍</span>
+                <div>
+                  <strong>Address</strong>
+                  <span>Jhamsikhel Road, Ward 3, Lalitpur 44700, Nepal</span>
+                </div>
+              </li>
+              <li>
+                <span class="c-icon" aria-hidden="true">📞</span>
+                <div>
+                  <strong>Order Hotline</strong>
+                  <span>+977 01-555-0194 / +977 980-123-4567</span>
+                </div>
+              </li>
+              <li>
+                <span class="c-icon" aria-hidden="true">✉️</span>
+                <div>
+                  <strong>Email</strong>
+                  <span>hello@saffronandember.com</span>
+                </div>
+              </li>
+              <li>
+                <span class="c-icon" aria-hidden="true">🕒</span>
+                <div>
+                  <strong>Opening Hours</strong>
+                  <span>Mon – Sun: 10:30 AM – 11:00 PM (Delivery till 10:45 PM)</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="contact-cta-row">
+              <a
+                id="whatsappOrderBtn"
+                href="https://wa.me/9779801234567?text=Hello%20Saffron%20%26%20Ember!%20I%20would%20like%20to%20place%20an%20order."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-whatsapp"
+              >
+                <span aria-hidden="true">💬</span> Order via WhatsApp
+              </a>
+              <button id="openAdminFromContact" type="button" class="btn btn-soft">
+                Owner Admin Demo
+              </button>
+            </div>
+          </div>
+
+          <!-- Google Maps Location Placeholder + Newsletter -->
+          <div class="contact-right-stack">
+            <div class="map-placeholder reveal" aria-label="Restaurant Map Location">
+              <div class="map-grid-bg"></div>
+              <div class="map-pin-card">
+                <div class="map-pin-dot">📍</div>
+                <div>
+                  <strong>Saffron &amp; Ember Flagship</strong>
+                  <span>Jhamsikhel, Lalitpur (Google Maps Placeholder)</span>
+                </div>
+                <a
+                  href="https://maps.google.com/?q=Jhamsikhel,Lalitpur,Nepal"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-primary btn-sm"
+                >
+                  Open Maps
+                </a>
+              </div>
+            </div>
+
+            <!-- Newsletter Subscription -->
+            <div class="newsletter-card reveal">
+              <h3>Get Secret Menu Drops &amp; Weekend Coupons</h3>
+              <p>Join 5,000+ foodies receiving weekly chef specials — zero spam.</p>
+              <form id="newsletterForm" class="newsletter-form" novalidate>
+                <input
+                  id="newsletterEmail"
+                  type="email"
+                  placeholder="Enter your email address"
+                  aria-label="Email address for newsletter"
+                  required
+                />
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+              </form>
+              <p id="newsletterFeedback" class="form-feedback" aria-live="polite"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       PROFESSIONAL FOOTER
+  ======================================================================= -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name-lg">Saffron &amp; Ember</div>
+        <p>
+          Crafted with fresh Himalayan ingredients, wood-fired ovens, and rapid thermal delivery
+          across Kathmandu Valley.
+        </p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#menu">Full Menu</a></li>
+          <li><a href="#offers">Today's Offers</a></li>
+          <li><a href="#tracking">Track Order</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#menu" data-jump-category="Pizza">Artisan Pizza</a></li>
+          <li><a href="#menu" data-jump-category="Momo">Himalayan Momo</a></li>
+          <li><a href="#menu" data-jump-category="Biryani">Royal Biryani</a></li>
+          <li><a href="#menu" data-jump-category="Desserts">Desserts &amp; Drinks</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Operations</h4>
+        <ul>
+          <li><button type="button" class="footer-link-btn" id="footerCartBtn">View Cart</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerAdminBtn">Admin Dashboard Demo</button></li>
+          <li><a href="#contact">Contact &amp; Hours</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Saffron &amp; Ember Kitchen. All rights reserved. Prices in NPR (Rs.).</p>
+      <p>Front-end Ordering &amp; Delivery Demo • Data persisted via localStorage</p>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       FLOATING ACTION BUTTONS (WhatsApp + Back to Top)
+  ======================================================================= -->
+  <a
+    id="floatingWhatsapp"
+    href="https://wa.me/9779801234567?text=Hello%20Saffron%20%26%20Ember!%20I%20want%20to%20order."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="floating-wa"
+    title="Quick Order on WhatsApp"
+    aria-label="Quick Order on WhatsApp"
+  >
+    💬
+  </a>
+
+  <button
+    id="backToTopBtn"
+    class="back-to-top"
+    type="button"
+    title="Back to Top"
+    aria-label="Back to Top"
+  >
+    ↑
+  </button>
+
+  <!-- ======================================================================
+       SLIDE-OVER SHOPPING CART DRAWER
+  ======================================================================= -->
+  <div id="cartBackdrop" class="drawer-backdrop hidden" aria-hidden="true"></div>
+  <aside
+    id="cartDrawer"
+    class="cart-drawer"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="cartDrawerTitle"
+    aria-hidden="true"
+  >
+    <div class="drawer-header">
+      <div>
+        <h2 id="cartDrawerTitle">Your Order Cart</h2>
+        <span id="cartItemCountLabel" class="drawer-sub">0 items</span>
+      </div>
+      <button id="closeCartBtn" type="button" class="close-btn" aria-label="Close Cart">✕</button>
+    </div>
+
+    <div id="cartItemsContainer" class="cart-items"></div>
+
+    <!-- Coupon Input inside Cart -->
+    <div class="cart-coupon-box">
+      <input
+        id="cartCouponInput"
+        type="text"
+        placeholder="Coupon code (e.g. SAFFRON15)"
+        aria-label="Coupon code"
+      />
+      <button id="applyCartCouponBtn" type="button" class="btn btn-soft btn-sm">Apply</button>
+    </div>
+    <p id="couponFeedback" class="coupon-feedback" aria-live="polite"></p>
+
+    <!-- Totals Breakdown -->
+    <div class="cart-summary">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">Rs. 0</span>
+      </div>
+      <div id="discountRow" class="summary-row discount-row hidden">
+        <span>Discount (<span id="activeCouponName"></span>)</span>
+        <span id="cartDiscount">- Rs. 0</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Charge <small id="freeDeliveryHint">(Free above Rs. 1,500)</small></span>
+        <span id="cartDelivery">Rs. 0</span>
+      </div>
+      <div class="summary-row summary-total">
+        <span>Total</span>
+        <span id="cartTotal">Rs. 0</span>
+      </div>
+
+      <div class="cart-actions">
+        <button id="proceedCheckoutBtn" type="button" class="btn btn-primary btn-block">
+          Proceed to Checkout →
+        </button>
+        <button id="clearCartBtn" type="button" class="btn btn-ghost-sm">Clear Cart</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================
+       CHECKOUT & ORDER CONFIRMATION MODAL
+  ======================================================================= -->
+  <div id="checkoutModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-backdrop" data-close-modal="checkoutModal"></div>
+    <div class="modal-dialog modal-lg">
+      <div class="modal-header">
+        <h2 id="checkoutTitle">Complete Your Order</h2>
+        <button type="button" class="close-btn" data-close-modal="checkoutModal" aria-label="Close Checkout">✕</button>
+      </div>
+
+      <!-- Checkout Form View -->
+      <div id="checkoutFormView" class="modal-body checkout-grid">
+        <form id="checkoutForm" class="checkout-form" novalidate>
+          <div class="form-group">
+            <label for="custName">Full Name *</label>
+            <input id="custName" type="text" placeholder="e.g., Aarav Shrestha" required />
+            <span class="field-error" id="errCustName"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="custPhone">Phone Number *</label>
+            <input id="custPhone" type="tel" placeholder="e.g., 9841234567" required />
+            <span class="field-error" id="errCustPhone"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="custAddress">Delivery Address *</label>
+            <textarea
+              id="custAddress"
+              rows="2"
+              placeholder="Street, House/Flat No., Landmark (e.g., Jhamsikhel near Big Mart)"
+              required
+            ></textarea>
+            <span class="field-error" id="errCustAddress"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="custNotes">Order Notes (Optional)</label>
+            <input
+              id="custNotes"
+              type="text"
+              placeholder="Extra spicy chutney, ring doorbell twice, etc."
+            />
+          </div>
+
+          <div class="form-group">
+            <label>Payment Method *</label>
+            <div class="payment-options">
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Cash on Delivery" checked />
+                <span class="payment-card">
+                  <strong>💵 Cash on Delivery</strong>
+                  <small>Pay rider upon arrival</small>
+                </span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="paymentMethod" value="Online Payment (Demo)" />
+                <span class="payment-card">
+                  <strong>📱 Online Payment (Demo)</strong>
+                  <small>eSewa / Khalti / Card placeholder</small>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div id="onlinePaymentPlaceholder" class="online-pay-box hidden">
+            <strong>Online Payment Gateway Placeholder</strong>
+            <p>
+              In production, this securely redirects to eSewa / Khalti / Stripe. In this front-end
+              demo, clicking <em>Place Order</em> confirms payment instantly.
+            </p>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg">
+            Place Order • <span id="checkoutSubmitTotal">Rs. 0</span>
+          </button>
+        </form>
+
+        <!-- Checkout Order Summary -->
+        <aside class="checkout-summary-box">
+          <h3>Order Summary</h3>
+          <div id="checkoutItemsList" class="checkout-items-list"></div>
+          <div class="checkout-totals">
+            <div class="summary-row"><span>Subtotal</span><span id="chkSubtotal">Rs. 0</span></div>
+            <div id="chkDiscountRow" class="summary-row discount-row hidden">
+              <span>Discount</span><span id="chkDiscount">- Rs. 0</span>
+            </div>
+            <div class="summary-row"><span>Delivery</span><span id="chkDelivery">Rs. 0</span></div>
+            <div class="summary-row summary-total">
+              <span>Grand Total</span><span id="chkTotal">Rs. 0</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Order Confirmation Screen (Shown after placing order) -->
+      <div id="orderConfirmationView" class="modal-body confirmation-view hidden">
+        <div class="confirm-check">✓</div>
+        <h3>Order Confirmed!</h3>
+        <p class="confirm-lead">
+          Thank you, <strong id="confCustomerName">Guest</strong>! Our kitchen has received your order.
+        </p>
+
+        <div class="confirm-details-card">
+          <div>
+            <span>Order Number</span>
+            <strong id="confOrderNumber" class="mono-id">SE-2026-0000</strong>
+          </div>
+          <div>
+            <span>Estimated Delivery</span>
+            <strong>25 – 35 Minutes</strong>
+          </div>
+          <div>
+            <span>Payment</span>
+            <strong id="confPayment">Cash on Delivery</strong>
+          </div>
+          <div>
+            <span>Total Paid / Due</span>
+            <strong id="confTotal">Rs. 0</strong>
+          </div>
+        </div>
+
+        <div class="confirm-actions">
+          <button id="trackPlacedOrderBtn" type="button" class="btn btn-primary">
+            Track This Order Live →
+          </button>
+          <button type="button" class="btn btn-soft" data-close-modal="checkoutModal">
+            Continue Browsing
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       ADMIN DASHBOARD DEMO MODAL
+  ======================================================================= -->
+  <div id="adminModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+    <div class="modal-backdrop" data-close-modal="adminModal"></div>
+    <div class="modal-dialog modal-xl">
+      <div class="modal-header">
+        <div>
+          <h2 id="adminTitle">Restaurant Owner Admin Demo</h2>
+          <p class="modal-sub">Live browser order management powered by localStorage</p>
+        </div>
+        <button type="button" class="close-btn" data-close-modal="adminModal" aria-label="Close Admin Dashboard">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Admin KPI Cards -->
+        <div class="admin-kpi-grid">
+          <div class="kpi-card">
+            <span>Total Sales</span>
+            <strong id="adminTotalSales">Rs. 0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Total Orders</span>
+            <strong id="adminTotalOrders">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Active Kitchen / Delivery</span>
+            <strong id="adminActiveOrders">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span>Completed Deliveries</span>
+            <strong id="adminDeliveredOrders">0</strong>
+          </div>
+        </div>
+
+        <div class="admin-toolbar">
+          <h3>Incoming Orders</h3>
+          <button id="resetDemoOrdersBtn" type="button" class="btn btn-soft btn-sm">
+            Reset Sample Demo Orders
+          </button>
+        </div>
+
+        <!-- Orders List -->
+        <div id="adminOrdersContainer" class="admin-orders-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       TOAST NOTIFICATION CONTAINER
+  ======================================================================= -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main JavaScript -->
+  <script src="script.js"></script>
+</body>
+</html>
